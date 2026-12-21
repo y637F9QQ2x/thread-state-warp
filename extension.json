@@ -1,0 +1,34 @@
+{
+  "name": "thread-state-warp",
+  "version": "1.0.0",
+  "command_name": "thread-state-warp",
+  "extension_author": "Kazuma Matsumoto",
+  "original_author": "Kazuma Matsumoto",
+  "repo_url": "https://github.com/y637F9QQ2x/thread-state-warp",
+  "help": "Per-thread ThreadStateChange freeze with context modification",
+  "long_help": "ThreadStateChange per-thread freeze with APC CONTEXT.Rip redirect and handle-close implicit resume.\n\nChains three undocumented kernel behaviors:\n1. Per-thread scheduler freeze via ThreadStateChange (no SuspendResumeThread ETW-TI)\n2. APC-based CONTEXT.Rip redirect (no SetContextThread ETW-TI)\n3. Handle-close implicit resume via object rundown\n\nArguments:\n  int    - Target PID\n  binary - Shellcode payload\n\nUsage:\n  thread-state-warp <pid> <shellcode_file>\n\nRequires Windows 10 20H1+ or Windows 11. x64 only.\nTotal ETW-TI events: 2 (MapViewRemote + QueueApcThread).",
+  "entrypoint": "go",
+  "depends_on": "coff-loader",
+  "init": "",
+  "files": [
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "path": "thread_state_warp.x64.o"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "pid",
+      "desc": "Target process ID",
+      "type": "int",
+      "optional": false
+    },
+    {
+      "name": "shellcode",
+      "desc": "Shellcode payload",
+      "type": "file",
+      "optional": false
+    }
+  ]
+}
