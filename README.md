@@ -214,3 +214,12 @@ The following detection logic could match this BOF's behavior:
   boundary. This is a kernel-level mechanism; user-mode return-address spoofing does not
   affect it. The heap-based return address from the BOF's code would be visible in the
   kernel-collected stack.
+
+
+## Disclaimer
+
+This tool is provided for authorized red-team engagements and security research only. Unauthorized use against systems you do not own or have explicit written permission to test is prohibited. The author assumes no responsibility for misuse or damage caused by this software.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
