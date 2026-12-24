@@ -450,8 +450,7 @@ cleanup:
 
 void go(char *args, int len)
 {
-    /* Null-args guard (CLAUDE.md mandate).
-     * COFFLoader passes go(NULL, 0) with no arguments. */
+    /* Null-args guard: COFFLoader passes go(NULL, 0) with no arguments. */
     if (!args || len < 8) {
         BeaconPrintf(CALLBACK_ERROR, "no args");
         g_init = 0;
