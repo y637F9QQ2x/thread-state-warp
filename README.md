@@ -4,8 +4,9 @@ ThreadStateChange per-thread freeze with APC CONTEXT.Rip redirect and handle-clo
 
 ## Primitive chain
 
-thread-state-warp chains three undocumented kernel behaviors into a single primitive for
-remote code execution in a target process.
+thread-state-warp freezes one thread in a target process through a ThreadStateChange
+object, redirects its instruction pointer via a special user APC that writes CONTEXT.Rip,
+and resumes execution by closing the state-change handle.
 
 ### 1. Per-thread scheduler freeze via ThreadStateChange
 
